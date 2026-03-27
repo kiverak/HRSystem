@@ -1,0 +1,27 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:39092,localhost:49092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      batch-size: 32768
+      linger-ms: 10
+      compression-type: snappy
+      acks: all
+      retries: 10
+      properties:
+        enable.idempotence: true
+
+    consumer:
+      auto-offset-reset: earliest
+
+    listener:
+      missing-topics-fatal: false
+
+kafka:
+  topics:
+    candidateCreatedTopic: CandidateCreatedEvent
+    candidateCreatedDlqTopic: CandidateCreatedEvent.dlq
+    calculationCompletedTopic: CalculationCompletedEvent
+    calculationCompletedDlqTopic: CalculationCompletedEvent.dlq
