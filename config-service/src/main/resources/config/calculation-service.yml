@@ -1,0 +1,4 @@
+redis:
+  ttlInSeconds:
+    candidate:
+      calculation: 3600

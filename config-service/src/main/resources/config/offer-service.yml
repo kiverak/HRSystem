@@ -1,0 +1,5 @@
+spring:
+  mongodb:
+    uri: ${SPRING_DATASOURCE_URL:mongodb://admin:secret@localhost:27017}
+    database: ${MONGO_ROOT_DB:myNewDb}
+    auto-index-creation: true
